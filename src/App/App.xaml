@@ -1,0 +1,58 @@
+<Application x:Class="CyberArk.Migrator.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <!-- Brand palette (constant) -->
+    <SolidColorBrush x:Key="BrandBlue"  Color="#0070D2"/>
+    <SolidColorBrush x:Key="BrandDark"  Color="#0B1F2A"/>
+    <SolidColorBrush x:Key="BrandLight" Color="#F5F7FA"/>
+
+    <!-- Theme brushes (static, since dark mode is removed) -->
+    <SolidColorBrush x:Key="SurfaceBg"     Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SurfaceFg"     Color="#0B1F2A"/>
+    <SolidColorBrush x:Key="SurfaceBorder" Color="#D8DEE7"/>
+    <SolidColorBrush x:Key="InputBg"       Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="InputFg"       Color="#0B1F2A"/>
+
+    <!-- Implicit styles -->
+    <Style TargetType="Window">
+      <Setter Property="Background" Value="{StaticResource SurfaceBg}"/>
+      <Setter Property="Foreground" Value="{StaticResource SurfaceFg}"/>
+    </Style>
+
+    <Style TargetType="GroupBox">
+      <Setter Property="Margin" Value="0,8,0,0"/>
+      <Setter Property="BorderBrush" Value="{StaticResource SurfaceBorder}"/>
+      <Setter Property="Foreground"  Value="{StaticResource SurfaceFg}"/>
+    </Style>
+
+    <Style TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource SurfaceFg}"/>
+    </Style>
+
+    <Style TargetType="Label">
+      <Setter Property="Foreground" Value="{StaticResource SurfaceFg}"/>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Foreground" Value="{StaticResource SurfaceFg}"/>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Margin" Value="4,0,16,0"/>
+      <Setter Property="MinWidth" Value="140"/>
+      <Setter Property="Background" Value="{StaticResource InputBg}"/>
+      <Setter Property="Foreground" Value="{StaticResource InputFg}"/>
+    </Style>
+
+    <Style TargetType="PasswordBox">
+      <Setter Property="Margin" Value="4,0,16,0"/>
+      <Setter Property="MinWidth" Value="140"/>
+      <Setter Property="Background" Value="{StaticResource InputBg}"/>
+      <Setter Property="Foreground" Value="{StaticResource InputFg}"/>
+    </Style>
+  </Application.Resources>
+</Application>

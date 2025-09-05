@@ -1,0 +1,82 @@
+{
+  ""Vendor"": ""Delinea"",
+  ""Version"": ""1.0"",
+  ""Entities"": {
+    ""Account"": {
+      ""Source"": ""delinea.csv"",
+      ""Mappings"": [
+        { ""To"": ""Safe"", ""From"": ""FolderPath"", ""Transform"": { ""Fn"": ""regexreplace"", ""Pattern"": ""^ROOT/"", ""Replacement"": """" } },
+        { ""To"": ""Platform"", ""From"": ""TemplateName"" },
+        { ""To"": ""Address"", ""From"": ""MachineAddress"" },
+        { ""To"": ""Port"", ""From"": ""Port"", ""Transform"": { ""Fn"": ""defaultifempty"", ""Default"": ""22"" } },
+        { ""To"": ""Username"", ""From"": ""Secret.Username"" },
+        { ""To"": ""Secret"", ""From"": ""Secret.Password"", ""Sensitive"": true },
+        { ""To"": ""Rotatable"", ""From"": ""RotationEnabled"", ""Transform"": { ""Fn"": ""defaultifempty"", ""Default"": ""true"" } }
+      ]
+    }
+  }
+}
+"
+
+WriteUtf8 "mappings/beyondtrust.account.mapping.json" @"
+{
+  ""Vendor"": ""BeyondTrust"",
+  ""Version"": ""1.0"",
+  ""Entities"": {
+    ""Account"": {
+      ""Source"": ""bt.csv"",
+      ""Mappings"": [
+        { ""To"": ""Safe"", ""From"": ""ZoneName"", ""Transform"": { ""Fn"": ""trim"" } },
+        { ""To"": ""Platform"", ""From"": ""SystemPlatform"" },
+        { ""To"": ""Address"", ""From"": ""SystemName"" },
+        { ""To"": ""Port"", ""From"": ""Port"", ""Transform"": { ""Fn"": ""defaultifempty"", ""Default"": ""22"" } },
+        { ""To"": ""Username"", ""From"": ""AccountName"" },
+        { ""To"": ""Secret"", ""From"": ""Password"", ""Sensitive"": true },
+        { ""To"": ""Rotatable"", ""From"": ""RotationEligible"", ""Transform"": { ""Fn"": ""defaultifempty"", ""Default"": ""true"" } }
+      ]
+    }
+  }
+}
+"
+
+WriteUtf8 "mappings/osirium.account.mapping.json" @"
+{
+  ""Vendor"": ""Osirium"",
+  ""Version"": ""1.0"",
+  ""Entities"": {
+    ""Account"": {
+      ""Source"": ""osirium.csv"",
+      ""Mappings"": [
+        { ""To"": ""Safe"", ""From"": ""GroupName"", ""Transform"": { ""Fn"": ""trim"" } },
+        { ""To"": ""Platform"", ""From"": ""DeviceType"" },
+        { ""To"": ""Address"", ""From"": ""Hostname"" },
+        { ""To"": ""Port"", ""From"": ""Port"", ""Transform"": { ""Fn"": ""defaultifempty"", ""Default"": ""22"" } },
+        { ""To"": ""Username"", ""From"": ""LoginName"" },
+        { ""To"": ""Secret"", ""From"": ""Password"", ""Sensitive"": true },
+        { ""To"": ""Rotatable"", ""From"": ""Managed"", ""Transform"": { ""Fn"": ""defaultifempty"", ""Default"": ""false"" } }
+      ]
+    }
+  }
+}
+"
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# Targets project (CyberArk HTTP client + targets)
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+WriteUtf8 "src/Targets/CyberArk.Migrator.Targets.csproj" @"
+<Project Sdk=""Microsoft.NET.Sdk"">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include=""..\\Core\\CyberArk.Migrator.Core.csproj"" />
+    <ProjectReference Include=""..\\Infra\\CyberArk.Migrator.Infra.csproj"" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include=""Microsoft.Extensions.Http"" Version=""8.0.0"" />
+    <PackageReference Include=""System.Net.Http.Json"" Version=""8.0.0"" />
+    <PackageReference Include=""Polly.Extensions.Http"" Version=""3.0.0"" />
+  </ItemGroup>
+</Project>

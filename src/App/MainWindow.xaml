@@ -1,0 +1,116 @@
+﻿<Window x:Class="CyberArk.Migrator.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CyberArk Migrator (v3)"
+        Height="680"
+        Width="1024"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource SurfaceBg}"
+        Foreground="{StaticResource SurfaceFg}">
+
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header / branding bar with logo -->
+    <Border Background="{StaticResource BrandBlue}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
+      <DockPanel LastChildFill="True">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+          <Image Source="/Assets/cyberark_logo.png"
+                 Height="24"
+                 Stretch="Uniform"
+                 Margin="0,0,10,0"
+                 SnapsToDevicePixels="True"
+                 UseLayoutRounding="True"/>
+          <TextBlock Text="CyberArk Migrator"
+                     FontWeight="Bold"
+                     FontSize="18"
+                     Foreground="White"
+                     VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+          <!-- Only SRS toggle (dark mode removed) -->
+          <CheckBox x:Name="chkSrs"
+                    Content="SRS tenant (CSV includes networkId)"
+                    Margin="8,0"
+                    VerticalAlignment="Center"
+                    ToolTip="Toggle SRS CSV schema that includes a networkId column for agent pool routing"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <StackPanel Grid.Row="1">
+      <GroupBox Header="1) Files &amp; Mapping">
+        <StackPanel Margin="8">
+          <StackPanel Orientation="Horizontal">
+            <Button Content="Select CSV..." Click="SelectCsv_Click"/>
+            <TextBlock x:Name="txtCsv" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <Button Content="Encrypt CSV" Click="EncryptCsv_Click" Margin="16,0,0,0"/>
+            <TextBlock x:Name="txtEnc" Margin="12,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <Button Content="Select Mapping JSON..." Click="SelectMapping_Click"/>
+            <TextBlock x:Name="txtMapping" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <Button Content="Audit File..." Click="SelectAudit_Click" Margin="16,0,0,0"/>
+            <TextBlock x:Name="txtAudit" Margin="12,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+      </GroupBox>
+
+      <GroupBox Header="2) Target Settings">
+        <StackPanel Margin="8">
+          <UniformGrid Columns="6" Rows="2" Margin="0,4,0,0">
+            <TextBlock Text="PCloud BaseUrl"/><TextBox x:Name="tbPBase" Text="https://example/pcloud/api"/>
+            <TextBlock Text="User"/><TextBox x:Name="tbPUser" Text="user"/>
+            <TextBlock Text="Pass"/><PasswordBox x:Name="tbPPass"/>
+          </UniformGrid>
+          <UniformGrid Columns="6" Rows="2" Margin="0,8,0,0">
+            <TextBlock Text="PAS BaseUrl"/><TextBox x:Name="tbSBase" Text="https://example/pvwa/api"/>
+            <TextBlock Text="User"/><TextBox x:Name="tbSUser" Text="user"/>
+            <TextBlock Text="Pass"/><PasswordBox x:Name="tbSPass"/>
+          </UniformGrid>
+        </StackPanel>
+      </GroupBox>
+
+      <GroupBox Header="3) Import Settings &amp; Run">
+        <StackPanel Margin="8">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Batch Size:" VerticalAlignment="Center"/>
+            <TextBox x:Name="tbBatch" Width="60" Text="50" Margin="6,0,16,0"/>
+            <TextBlock Text="Max DOP:" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            <TextBox x:Name="tbDop" Width="60" Text="4"/>
+            <Button Content="Run P-Cloud" Click="RunP_Click"/>
+            <Button Content="Run Self-Hosted" Click="RunS_Click" Margin="8,0,0,0"/>
+            <Button Content="Cancel" Click="Cancel_Click" Margin="16,0,0,0"/>
+            <ProgressBar x:Name="pb" Width="260" Height="16" Margin="16,0,0,0"/>
+          </StackPanel>
+
+          <!-- Direct CSV Upload via API -->
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button x:Name="btnUploadP"   Content="Upload CSV to P-Cloud (API)" Click="UploadP_Click"   IsEnabled="False"/>
+            <Button x:Name="btnUploadSrs" Content="Upload CSV to SRS (API)"     Click="UploadSrs_Click" IsEnabled="False" Margin="8,0,0,0"
+                    ToolTip="Uses SRS bulk upload API; CSV requires networkId column"/>
+          </StackPanel>
+        </StackPanel>
+      </GroupBox>
+
+      <TextBox x:Name="txtLog"
+               Margin="0,8,0,0"
+               Height="260"
+               VerticalScrollBarVisibility="Auto"
+               TextWrapping="Wrap"
+               IsReadOnly="True"/>
+    </StackPanel>
+
+    <Border Grid.Row="2" Padding="0,8,0,0" BorderBrush="{StaticResource SurfaceBorder}" BorderThickness="0,1,0,0">
+      <TextBlock Foreground="Gray"
+                 Text="v3: Mapping + Audit + HTTP (retry) + DPAPI+AES + Parallel batching + Bulk CSV Upload"/>
+    </Border>
+  </Grid>
+</Window>

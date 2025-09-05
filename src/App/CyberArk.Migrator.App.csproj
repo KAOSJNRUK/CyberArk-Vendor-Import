@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsvHelper" Version="30.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\CyberArk.Migrator.Core.csproj" />
+    <ProjectReference Include="..\Infra\CyberArk.Migrator.Infra.csproj" />
+    <ProjectReference Include="..\Agent\CyberArk.Migrator.Agent.csproj" />
+    <ProjectReference Include="..\Targets\CyberArk.Migrator.Targets.csproj" />
+  </ItemGroup>
+
+  <!-- Make the logo available as a WPF Resource -->
+  <ItemGroup>
+    <Resource Include="Assets\cyberark_logo.png" />
+  </ItemGroup>
+</Project>
